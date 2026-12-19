@@ -4,966 +4,1172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EDUVISTA | College of Excellence</title>
+<title>NEXUS ARCADE | Ultimate Gaming Zone</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
 :root {
-  --navy:#102747;
-  --blue:#1d4775;
-  --gold:#d9ad56;
-  --light:#f5f7fb;
-  --text:#26364a;
+  --bg:#080b14;
+  --panel:#111827;
+  --panel2:#171f32;
+  --cyan:#00f5ff;
+  --purple:#a855f7;
+  --pink:#ff3cac;
+  --green:#39f5a5;
+  --white:#f5f7ff;
+  --muted:#8993aa;
+  --border:#273047;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html { scroll-behavior:smooth; }
+* {margin:0;padding:0;box-sizing:border-box}
 
 body {
-  font-family:'DM Sans',sans-serif;
-  color:var(--text);
-  background:white;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,sans-serif;
+  min-height:100vh;
 }
 
-a { text-decoration:none;color:inherit; }
-button { cursor:pointer;font-family:inherit; }
+button {font-family:inherit;cursor:pointer}
 
-/* TOP BAR */
-.topbar {
-  background:var(--navy);
-  color:white;
-  padding:10px 7%;
-  display:flex;
-  justify-content:space-between;
-  font-size:12px;
-}
-
-.topbar i { color:var(--gold);margin-right:6px; }
-
-/* HEADER */
 header {
-  padding:18px 7%;
+  height:75px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  background:white;
+  padding:0 5%;
+  border-bottom:1px solid var(--border);
+  background:#080b14ed;
   position:sticky;
   top:0;
-  z-index:100;
-  box-shadow:0 3px 15px #0000000c;
+  z-index:50;
+  backdrop-filter:blur(15px);
 }
 
 .logo {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.logo-icon {
-  width:45px;
-  height:45px;
-  border-radius:10px;
-  background:var(--navy);
-  color:var(--gold);
-  display:grid;
-  place-items:center;
+  font-family:Orbitron,sans-serif;
   font-size:23px;
-}
-
-.logo h2 {
-  color:var(--navy);
-  font-size:21px;
-  font-weight:800;
-}
-
-.logo p {
-  font-size:9px;
+  font-weight:900;
   letter-spacing:2px;
-  color:#888;
 }
 
-nav {
-  display:flex;
-  align-items:center;
-  gap:27px;
-}
+.logo span {color:var(--cyan)}
 
-nav a {
-  font-size:13px;
-  font-weight:700;
-  transition:.3s;
-}
-
-nav a:hover { color:var(--gold); }
-
-.nav-btn {
-  background:var(--navy);
-  color:white;
-  padding:12px 20px;
-  border-radius:5px;
-  font-size:12px;
-  font-weight:700;
-  border:none;
-}
-
-.menu-toggle {
-  display:none;
-  border:none;
-  background:none;
-  font-size:23px;
-  color:var(--navy);
-}
-
-/* HERO */
-.hero {
-  min-height:550px;
-  display:flex;
-  align-items:center;
-  padding:70px 8%;
-  background:
-    linear-gradient(90deg,#102747 0%,#102747e8 45%,#10274730 100%),
-    url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600')
-    center/cover;
-  color:white;
-}
-
-.hero-content { max-width:600px; }
-
-.hero-tag {
-  color:var(--gold);
-  font-size:12px;
-  letter-spacing:3px;
-  font-weight:800;
-}
-
-.hero h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(42px,6vw,68px);
-  line-height:1.12;
-  margin:22px 0;
-}
-
-.hero h1 span { color:var(--gold); }
-
-.hero p {
-  font-size:15px;
-  color:#d5deea;
-  line-height:1.9;
-  max-width:510px;
-  margin-bottom:30px;
-}
-
-.btn-gold {
-  background:var(--gold);
-  color:var(--navy);
-  padding:15px 26px;
-  border:none;
-  border-radius:4px;
-  font-weight:800;
-  font-size:13px;
-  display:inline-block;
-  transition:.3s;
-}
-
-.btn-gold:hover { background:white;transform:translateY(-3px); }
-
-.btn-outline {
-  border:1px solid white;
-  padding:14px 25px;
-  color:white;
-  display:inline-block;
-  margin-left:10px;
-  font-size:13px;
-  border-radius:4px;
-}
-
-/* STATS */
-.stats {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  background:white;
-  padding:35px 7%;
-  box-shadow:0 5px 20px #00000008;
-}
-
-.stat {
-  text-align:center;
-  border-right:1px solid #eee;
-}
-
-.stat:last-child { border:0; }
-
-.stat h2 {
-  color:var(--navy);
-  font-size:32px;
-  font-weight:800;
-}
-
-.stat p {
-  font-size:12px;
-  color:#888;
-  margin-top:5px;
-}
-
-/* COMMON */
-section.content {
-  padding:85px 7%;
-}
-
-.heading {
-  text-align:center;
-  max-width:650px;
-  margin:0 auto 45px;
-}
-
-.heading span {
-  color:#b18a3f;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:3px;
-}
-
-.heading h2 {
-  font-family:'Playfair Display',serif;
-  color:var(--navy);
-  font-size:36px;
-  margin:13px 0;
-}
-
-.heading p {
-  color:#777;
-  font-size:14px;
-  line-height:1.8;
-}
-
-/* ABOUT */
-.about {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:60px;
-  align-items:center;
-}
-
-.about-img { position:relative; }
-
-.about-img img {
-  width:100%;
-  height:390px;
-  object-fit:cover;
-  border-radius:8px;
-}
-
-.experience {
-  position:absolute;
-  bottom:-20px;
-  right:-15px;
-  background:var(--gold);
-  color:var(--navy);
-  padding:22px;
-  text-align:center;
-  border-radius:6px;
-}
-
-.experience h2 { font-size:30px; }
-
-.about-text span {
-  color:#b18a3f;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:3px;
-}
-
-.about-text h2 {
-  font-family:'Playfair Display',serif;
-  font-size:36px;
-  color:var(--navy);
-  margin:15px 0;
-}
-
-.about-text p {
-  color:#777;
-  font-size:14px;
-  line-height:1.9;
-  margin-bottom:20px;
-}
-
-.about-list {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-}
-
-.about-list div {
-  font-size:13px;
-  font-weight:700;
-}
-
-.about-list i {
-  color:#b18a3f;
+.logo i {
+  color:var(--purple);
   margin-right:8px;
 }
 
-/* COURSES */
-.courses-section { background:var(--light); }
-
-.courses {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-}
-
-.course {
-  background:white;
-  border-radius:8px;
-  overflow:hidden;
-  transition:.3s;
-  border:1px solid #eee;
-}
-
-.course:hover {
-  transform:translateY(-8px);
-  box-shadow:0 15px 35px #10274715;
-}
-
-.course img {
-  width:100%;
-  height:190px;
-  object-fit:cover;
-}
-
-.course-info { padding:23px; }
-
-.course-info small {
-  color:#b18a3f;
-  font-weight:800;
-  font-size:11px;
-  letter-spacing:1px;
-}
-
-.course-info h3 {
-  color:var(--navy);
-  font-size:20px;
-  margin:10px 0;
-}
-
-.course-info p {
-  color:#888;
-  font-size:13px;
-  line-height:1.7;
-}
-
-.course-bottom {
-  border-top:1px solid #eee;
-  padding-top:15px;
-  margin-top:18px;
+.nav {
   display:flex;
-  justify-content:space-between;
+  gap:28px;
+}
+
+.nav a {
+  color:var(--muted);
   font-size:12px;
   font-weight:700;
+  text-decoration:none;
+  transition:.3s;
 }
 
-.course-bottom a { color:#a47c32; }
+.nav a:hover {color:var(--cyan)}
 
-/* WHY US */
-.why {
-  background:var(--navy);
-  color:white;
+.profile {
+  display:flex;
+  gap:12px;
+  align-items:center;
 }
 
-.why .heading h2 { color:white; }
-.why .heading p { color:#c1ccdc; }
-
-.features {
+.avatar {
+  width:37px;
+  height:37px;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:30px;
+  place-items:center;
+  border-radius:50%;
+  color:#07101b;
+  font-weight:900;
 }
 
-.feature {
-  padding:30px;
-  background:#ffffff0b;
-  border:1px solid #ffffff20;
-  border-radius:7px;
-  text-align:center;
+.profile small {color:var(--muted)}
+
+.container {
+  width:90%;
+  max-width:1400px;
+  margin:auto;
 }
 
-.feature i {
-  color:var(--gold);
-  font-size:32px;
-  margin-bottom:20px;
-}
+/* HERO */
 
-.feature h3 { margin-bottom:12px; }
-
-.feature p {
-  font-size:13px;
-  line-height:1.8;
-  color:#bdc8d6;
-}
-
-/* FACILITIES */
-.facilities {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-
-.facility {
-  position:relative;
-  height:250px;
-  overflow:hidden;
-  border-radius:8px;
-}
-
-.facility img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:.4s;
-}
-
-.facility:hover img { transform:scale(1.08); }
-
-.facility h3 {
-  position:absolute;
-  bottom:0;
-  left:0;
-  right:0;
-  padding:25px 18px;
-  color:white;
-  background:linear-gradient(transparent,#000b);
-}
-
-/* ADMISSION */
-.admission {
-  margin:20px 7% 75px;
+.hero {
+  margin:30px 0;
+  min-height:320px;
+  border:1px solid #253a58;
+  border-radius:18px;
   padding:55px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 80% 30%,#7c3aed55,transparent 35%),
+    radial-gradient(circle at 70% 90%,#00d9ff20,transparent 40%),
+    linear-gradient(120deg,#111a32,#090e1c);
+}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  right:8%;
+  top:10%;
+  width:260px;
+  height:260px;
+  border:1px solid #00f5ff35;
+  border-radius:50%;
+  box-shadow:0 0 70px #00f5ff15,inset 0 0 70px #a855f722;
+}
+
+.hero-content {position:relative;z-index:2;max-width:650px}
+
+.tag {
+  color:var(--cyan);
+  font-family:Orbitron,sans-serif;
+  font-size:10px;
+  letter-spacing:4px;
+}
+
+.hero h1 {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(32px,5vw,55px);
+  line-height:1.2;
+  margin:18px 0;
+}
+
+.hero h1 span {
+  color:var(--cyan);
+  text-shadow:0 0 25px #00f5ff55;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+  max-width:500px;
+}
+
+.primary {
+  background:linear-gradient(100deg,var(--cyan),#5ce9ff);
+  color:#06101b;
+  border:none;
+  padding:14px 25px;
+  border-radius:6px;
+  font-weight:900;
+  margin-top:25px;
+  transition:.3s;
+}
+
+.primary:hover {transform:translateY(-3px);box-shadow:0 0 25px #00f5ff55}
+
+.outline {
+  background:transparent;
+  color:white;
+  border:1px solid var(--border);
+  padding:13px 22px;
+  border-radius:6px;
+  margin-left:10px;
+}
+
+/* STATS */
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-bottom:40px;
+}
+
+.stat {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:22px;
   border-radius:10px;
-  background:linear-gradient(100deg,#102747ee,#102747cc),
-  url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200') center/cover;
+}
+
+.stat i {color:var(--cyan);font-size:20px}
+
+.stat h2 {
+  font-family:Orbitron,sans-serif;
+  font-size:25px;
+  margin:12px 0 5px;
+}
+
+.stat p {font-size:11px;color:var(--muted)}
+
+/* SECTIONS */
+
+.section-head {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  color:white;
+  margin-bottom:22px;
+}
+
+.section-head h2 {
+  font-family:Orbitron,sans-serif;
+  font-size:19px;
+  letter-spacing:1px;
+}
+
+.section-head p {font-size:11px;color:var(--muted);margin-top:7px}
+
+.section-head span {color:var(--cyan)}
+
+/* CATEGORIES */
+
+.filters {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.filter {
+  background:var(--panel);
+  color:var(--muted);
+  border:1px solid var(--border);
+  padding:10px 17px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.filter.active,.filter:hover {
+  background:#00f5ff16;
+  color:var(--cyan);
+  border-color:var(--cyan);
+}
+
+/* GAME CARDS */
+
+.games {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
   gap:20px;
 }
 
-.admission h2 {
-  font-family:'Playfair Display',serif;
-  font-size:34px;
-  margin:10px 0;
+.game-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  transition:.3s;
 }
 
-.admission p { color:#ddd;font-size:13px; }
+.game-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--cyan);
+  box-shadow:0 10px 35px #00f5ff13;
+}
 
-/* CONTACT */
-.contact-grid {
+.game-art {
+  height:165px;
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:45px;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
 }
 
-.contact-info h3 {
-  font-family:'Playfair Display',serif;
-  font-size:28px;
-  color:var(--navy);
-  margin-bottom:20px;
+.game-art i {
+  font-size:65px;
+  transition:.4s;
+  text-shadow:0 0 30px currentColor;
 }
 
-.contact-item {
-  display:flex;
-  gap:15px;
-  margin:25px 0;
+.game-card:hover .game-art i {transform:scale(1.2) rotate(-8deg)}
+
+.art1 {background:linear-gradient(135deg,#201247,#101c3c);color:#ba8aff}
+.art2 {background:linear-gradient(135deg,#07333d,#102039);color:#00f5ff}
+.art3 {background:linear-gradient(135deg,#431a30,#21102a);color:#ff64b5}
+.art4 {background:linear-gradient(135deg,#123b2e,#102238);color:#39f5a5}
+.art5 {background:linear-gradient(135deg,#3d2b0b,#201b33);color:#ffc857}
+.art6 {background:linear-gradient(135deg,#142b4c,#311348);color:#7c9cff}
+
+.game-label {
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:#080b14a8;
+  padding:6px 10px;
+  border-radius:4px;
+  font-size:9px;
+  color:var(--cyan);
+  font-weight:800;
 }
 
-.contact-item i {
-  color:#b18a3f;
-  font-size:21px;
-  width:25px;
-}
+.game-info {padding:20px}
 
-.contact-item p {
-  font-size:13px;
-  color:#777;
+.game-info h3 {font-size:16px;margin-bottom:8px}
+
+.game-info p {
+  font-size:11px;
   line-height:1.7;
+  color:var(--muted);
+  min-height:38px;
 }
 
-.contact-form {
-  padding:30px;
-  background:var(--light);
-  border-radius:8px;
+.game-meta {
+  display:flex;
+  justify-content:space-between;
+  margin-top:18px;
+  align-items:center;
 }
 
-.contact-form h3 {
-  color:var(--navy);
-  margin-bottom:20px;
-}
+.game-meta span {font-size:10px;color:var(--muted)}
 
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-  width:100%;
-  padding:14px;
-  margin-bottom:14px;
-  border:1px solid #e1e1e1;
+.play-btn {
+  background:#00f5ff15;
+  color:var(--cyan);
+  border:1px solid #00f5ff60;
+  padding:9px 16px;
   border-radius:5px;
-  outline:none;
-  font-family:inherit;
+  font-size:10px;
+  font-weight:800;
 }
 
-.contact-form textarea {
-  height:100px;
-  resize:vertical;
+.play-btn:hover {background:var(--cyan);color:#07101b}
+
+/* GAME AREA */
+
+.game-area {
+  display:none;
+  background:var(--panel);
+  border:1px solid var(--cyan);
+  border-radius:12px;
+  padding:30px;
+  margin:35px 0;
+  box-shadow:0 0 35px #00f5ff10;
 }
 
-.contact-form button {
-  width:100%;
+.game-area.show {display:block}
+
+.game-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
 }
 
-/* FOOTER */
-footer {
-  background:#091b32;
-  color:white;
-  padding:50px 7% 20px;
+.game-top h2 {
+  font-family:Orbitron,sans-serif;
+  font-size:17px;
+  color:var(--cyan);
 }
 
-.footer-grid {
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr;
-  gap:40px;
-  padding-bottom:35px;
+.close {
+  background:#ff3cac18;
+  color:var(--pink);
+  border:1px solid #ff3cac55;
+  padding:9px 15px;
+  border-radius:5px;
 }
 
-footer h3 { margin-bottom:18px;color:var(--gold); }
-
-footer p,footer a {
-  font-size:13px;
-  color:#bdc8d6;
-  line-height:2.2;
-}
-
-footer a { display:block; }
-
-.copyright {
-  border-top:1px solid #ffffff20;
+.game-content {
+  min-height:260px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
   text-align:center;
-  padding-top:20px;
-  color:#8898ab;
+  gap:17px;
+}
+
+.game-content h3 {font-size:23px}
+.game-content p {color:var(--muted);font-size:13px}
+
+.game-input {
+  background:#080b14;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:5px;
+  padding:13px;
+  outline:none;
+  text-align:center;
+  width:180px;
+}
+
+.game-input:focus {border-color:var(--cyan)}
+
+.game-btn {
+  background:var(--cyan);
+  color:#07101b;
+  border:0;
+  border-radius:5px;
+  padding:12px 20px;
+  font-weight:900;
+}
+
+.game-result {color:var(--green);font-weight:700;min-height:22px}
+
+/* TIC TAC TOE */
+
+.ttt {
+  display:grid;
+  grid-template-columns:repeat(3,75px);
+  gap:8px;
+}
+
+.cell {
+  height:75px;
+  border:1px solid var(--border);
+  background:#080b14;
+  color:var(--cyan);
+  font-size:28px;
+  border-radius:7px;
+}
+
+.cell:hover {border-color:var(--cyan)}
+
+/* RPS */
+
+.choices {display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
+
+.choice {
+  width:70px;
+  height:70px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#080b14;
+  color:white;
+  font-size:30px;
+}
+
+.choice:hover {border-color:var(--cyan);transform:scale(1.08)}
+
+/* MEMORY */
+
+.memory-grid {
+  display:grid;
+  grid-template-columns:repeat(4,65px);
+  gap:9px;
+}
+
+.memory-card {
+  height:65px;
+  border:1px solid var(--border);
+  background:#0a1427;
+  color:var(--cyan);
+  font-size:24px;
+  border-radius:6px;
+}
+
+/* SNAKE */
+
+canvas {
+  background:#050a12;
+  border:1px solid var(--cyan);
+  max-width:100%;
+  border-radius:5px;
+}
+
+/* LEADERBOARD */
+
+.leaderboard {
+  margin:45px 0;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:25px;
+}
+
+.leader-row {
+  display:grid;
+  grid-template-columns:50px 1fr 100px;
+  padding:15px 8px;
+  border-bottom:1px solid var(--border);
   font-size:12px;
 }
 
-/* RESPONSIVE */
-@media(max-width:900px) {
-  nav { gap:12px; }
-  nav a { font-size:11px; }
-  .courses { grid-template-columns:repeat(2,1fr); }
-  .about { gap:30px; }
+.leader-row:first-of-type {color:var(--gold)}
+.leader-row:last-child {border:0}
+
+/* FOOTER */
+
+footer {
+  margin-top:60px;
+  background:#050811;
+  padding:30px 5%;
+  text-align:center;
+  border-top:1px solid var(--border);
 }
 
-@media(max-width:650px) {
-  .topbar { justify-content:center; }
-  .topbar span:last-child { display:none; }
+footer h2 {
+  font-family:Orbitron,sans-serif;
+  font-size:20px;
+}
 
-  .menu-toggle { display:block; }
+footer h2 span {color:var(--cyan)}
+footer p {color:var(--muted);font-size:11px;margin-top:12px}
 
-  nav {
-    display:none;
-    position:absolute;
-    top:75px;
-    left:0;
-    width:100%;
-    background:white;
-    padding:25px;
-    flex-direction:column;
-    align-items:flex-start;
-    box-shadow:0 10px 15px #00000010;
-  }
+/* RESPONSIVE */
 
-  nav.open { display:flex; }
+@media(max-width:850px) {
+  .games {grid-template-columns:repeat(2,1fr)}
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .nav {display:none}
+}
 
-  .nav-btn { display:none; }
-
-  .hero { min-height:500px;padding:35px 7%; }
-  .hero h1 { font-size:43px; }
-
-  .stats { grid-template-columns:repeat(2,1fr);gap:30px; }
-  .stat:nth-child(2) { border:0; }
-
-  section.content { padding:60px 6%; }
-
-  .about,.contact-grid { grid-template-columns:1fr; }
-
-  .about-img img { height:300px; }
-
-  .courses,.features,.facilities { grid-template-columns:1fr; }
-
-  .heading h2 { font-size:29px; }
-
-  .admission {
-    margin:10px 5% 55px;
-    padding:35px 25px;
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  .footer-grid { grid-template-columns:1fr;gap:25px; }
+@media(max-width:550px) {
+  .container {width:92%}
+  .hero {padding:30px 22px;min-height:340px}
+  .hero h1 {font-size:32px}
+  .games {grid-template-columns:1fr}
+  .stats {gap:10px}
+  .stat {padding:15px}
+  .stat h2 {font-size:20px}
+  .game-area {padding:18px}
+  .section-head h2 {font-size:15px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- TOP BAR -->
-<div class="topbar">
-  <span><i class="fa-solid fa-envelope"></i> info@eduvista.edu</span>
-  <span><i class="fa-solid fa-phone"></i> +91 98765 43210</span>
-</div>
-
-<!-- HEADER -->
 <header>
-  <a href="#" class="logo">
-    <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-    <div>
-      <h2>EDUVISTA</h2>
-      <p>COLLEGE OF EXCELLENCE</p>
-    </div>
-  </a>
+  <div class="logo"><i class="fa-solid fa-gamepad"></i>NEXUS<span>ARCADE</span></div>
 
-  <nav id="navigation">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#courses">Courses</a>
-    <a href="#facilities">Facilities</a>
-    <a href="#contact">Contact</a>
+  <nav class="nav">
+    <a href="#home">HOME</a>
+    <a href="#games">GAMES</a>
+    <a href="#leaderboard">SCORES</a>
   </nav>
 
-  <a href="#contact" class="nav-btn">ENQUIRE NOW</a>
-
-  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">
-    <i class="fa-solid fa-bars"></i>
-  </button>
+  <div class="profile">
+    <div>
+      <strong>PLAYER ONE</strong><br>
+      <small>ARCADE MEMBER</small>
+    </div>
+    <div class="avatar">P</div>
+  </div>
 </header>
 
-<!-- HERO -->
+<main class="container">
+
 <section class="hero" id="home">
   <div class="hero-content">
-    <span class="hero-tag">WELCOME TO EDUVISTA COLLEGE</span>
-    <h1>Shape Your Future With <span>Knowledge.</span></h1>
+    <span class="tag">THE ULTIMATE GAMING EXPERIENCE</span>
+    <h1>ENTER THE <span>GAME ZONE.</span></h1>
     <p>
-      Discover your potential, develop your skills and build a successful
-      career with our industry-focused academic programmes.
+      Challenge your mind. Test your reflexes. Break your records.
+      Explore a collection of exciting arcade games in one place.
     </p>
-    <a href="#courses" class="btn-gold">EXPLORE COURSES <i class="fa-solid fa-arrow-right"></i></a>
-    <a href="#about" class="btn-outline">KNOW MORE</a>
+    <button class="primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+      <i class="fa-solid fa-play"></i> EXPLORE GAMES
+    </button>
+    <button class="outline" onclick="showLeaderboard()">VIEW SCORES</button>
   </div>
 </section>
 
-<!-- STATS -->
-<div class="stats">
-  <div class="stat"><h2>25+</h2><p>Years of Excellence</p></div>
-  <div class="stat"><h2>5000+</h2><p>Students</p></div>
-  <div class="stat"><h2>50+</h2><p>Expert Faculty</p></div>
-  <div class="stat"><h2>15+</h2><p>Academic Programmes</p></div>
-</div>
-
-<!-- ABOUT -->
-<section class="content" id="about">
-  <div class="about">
-    <div class="about-img">
-      <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=900" alt="College campus">
-      <div class="experience">
-        <h2>25+</h2>
-        <p>Years of Excellence</p>
-      </div>
-    </div>
-
-    <div class="about-text">
-      <span>ABOUT OUR INSTITUTION</span>
-      <h2>Empowering Students. Building Tomorrow.</h2>
-      <p>
-        EDUVISTA College is committed to providing quality education,
-        innovative learning and a supportive academic environment.
-        We encourage students to think creatively, explore new ideas
-        and become responsible professionals.
-      </p>
-      <div class="about-list">
-        <div><i class="fa-solid fa-circle-check"></i> Quality Education</div>
-        <div><i class="fa-solid fa-circle-check"></i> Expert Faculty</div>
-        <div><i class="fa-solid fa-circle-check"></i> Modern Campus</div>
-        <div><i class="fa-solid fa-circle-check"></i> Career Guidance</div>
-      </div>
-    </div>
+<section class="stats">
+  <div class="stat">
+    <i class="fa-solid fa-gamepad"></i>
+    <h2>06</h2>
+    <p>AVAILABLE GAMES</p>
+  </div>
+  <div class="stat">
+    <i class="fa-solid fa-trophy"></i>
+    <h2 id="totalScore">0</h2>
+    <p>TOTAL SCORE</p>
+  </div>
+  <div class="stat">
+    <i class="fa-solid fa-star"></i>
+    <h2 id="gamesPlayed">0</h2>
+    <p>GAMES PLAYED</p>
+  </div>
+  <div class="stat">
+    <i class="fa-solid fa-medal"></i>
+    <h2 id="bestScore">0</h2>
+    <p>BEST SCORE</p>
   </div>
 </section>
 
-<!-- COURSES -->
-<section class="content courses-section" id="courses">
-  <div class="heading">
-    <span>OUR ACADEMICS</span>
-    <h2>Explore Our Courses</h2>
-    <p>Choose a programme that matches your passion and career ambitions.</p>
+<section id="games">
+  <div class="section-head">
+    <div>
+      <h2><span>//</span> ARCADE COLLECTION</h2>
+      <p>Choose your challenge and start playing.</p>
+    </div>
+    <span>06 GAMES</span>
   </div>
 
-  <div class="courses">
+  <div class="filters">
+    <button class="filter active" onclick="filterGames('all',this)">ALL GAMES</button>
+    <button class="filter" onclick="filterGames('brain',this)">BRAIN GAMES</button>
+    <button class="filter" onclick="filterGames('arcade',this)">ARCADE</button>
+    <button class="filter" onclick="filterGames('speed',this)">SPEED TEST</button>
+  </div>
 
-    <div class="course">
-      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Computer Science">
-      <div class="course-info">
-        <small>UNDERGRADUATE</small>
-        <h3>B.Sc Computer Science</h3>
-        <p>Learn programming, algorithms, databases, software development and emerging technologies.</p>
-        <div class="course-bottom">
-          <span><i class="fa-regular fa-clock"></i> 3 Years</span>
-          <a href="#contact">ENQUIRE <i class="fa-solid fa-arrow-right"></i></a>
+  <div class="games">
+
+    <article class="game-card" data-type="brain">
+      <div class="game-art art1">
+        <span class="game-label">STRATEGY</span>
+        <i class="fa-solid fa-border-all"></i>
+      </div>
+      <div class="game-info">
+        <h3>Tic Tac Toe</h3>
+        <p>Challenge the computer in a classic strategy game.</p>
+        <div class="game-meta">
+          <span><i class="fa-solid fa-brain"></i> EASY</span>
+          <button class="play-btn" onclick="startGame('ttt')">PLAY NOW →</button>
         </div>
       </div>
-    </div>
+    </article>
 
-    <div class="course">
-      <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600" alt="Business">
-      <div class="course-info">
-        <small>UNDERGRADUATE</small>
-        <h3>BBA</h3>
-        <p>Develop management, leadership, entrepreneurship and business communication skills.</p>
-        <div class="course-bottom">
-          <span><i class="fa-regular fa-clock"></i> 3 Years</span>
-          <a href="#contact">ENQUIRE <i class="fa-solid fa-arrow-right"></i></a>
+    <article class="game-card" data-type="arcade">
+      <div class="game-art art2">
+        <span class="game-label">CLASSIC</span>
+        <i class="fa-solid fa-hand-scissors"></i>
+      </div>
+      <div class="game-info">
+        <h3>Rock Paper Scissors</h3>
+        <p>Make your move and beat the computer.</p>
+        <div class="game-meta">
+          <span><i class="fa-solid fa-gamepad"></i> EASY</span>
+          <button class="play-btn" onclick="startGame('rps')">PLAY NOW →</button>
         </div>
       </div>
-    </div>
+    </article>
 
-    <div class="course">
-      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600" alt="Commerce">
-      <div class="course-info">
-        <small>UNDERGRADUATE</small>
-        <h3>B.Com</h3>
-        <p>Explore accounting, finance, taxation, economics and business operations.</p>
-        <div class="course-bottom">
-          <span><i class="fa-regular fa-clock"></i> 3 Years</span>
-          <a href="#contact">ENQUIRE <i class="fa-solid fa-arrow-right"></i></a>
+    <article class="game-card" data-type="brain">
+      <div class="game-art art3">
+        <span class="game-label">PUZZLE</span>
+        <i class="fa-solid fa-hashtag"></i>
+      </div>
+      <div class="game-info">
+        <h3>Number Master</h3>
+        <p>Find the secret number using smart guesses.</p>
+        <div class="game-meta">
+          <span><i class="fa-solid fa-brain"></i> MEDIUM</span>
+          <button class="play-btn" onclick="startGame('number')">PLAY NOW →</button>
         </div>
       </div>
-    </div>
+    </article>
 
-    <div class="course">
-      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" alt="Technology">
-      <div class="course-info">
-        <small>UNDERGRADUATE</small>
-        <h3>B.Tech Information Technology</h3>
-        <p>Build technical expertise in computing, networks, cloud and modern IT systems.</p>
-        <div class="course-bottom">
-          <span><i class="fa-regular fa-clock"></i> 4 Years</span>
-          <a href="#contact">ENQUIRE <i class="fa-solid fa-arrow-right"></i></a>
+    <article class="game-card" data-type="brain">
+      <div class="game-art art4">
+        <span class="game-label">MEMORY</span>
+        <i class="fa-solid fa-layer-group"></i>
+      </div>
+      <div class="game-info">
+        <h3>Memory Match</h3>
+        <p>Remember the cards and match identical pairs.</p>
+        <div class="game-meta">
+          <span><i class="fa-solid fa-brain"></i> MEDIUM</span>
+          <button class="play-btn" onclick="startGame('memory')">PLAY NOW →</button>
         </div>
       </div>
-    </div>
+    </article>
 
-    <div class="course">
-      <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600" alt="Computer Applications">
-      <div class="course-info">
-        <small>UNDERGRADUATE</small>
-        <h3>BCA</h3>
-        <p>Gain practical knowledge of application development, programming and IT solutions.</p>
-        <div class="course-bottom">
-          <span><i class="fa-regular fa-clock"></i> 3 Years</span>
-          <a href="#contact">ENQUIRE <i class="fa-solid fa-arrow-right"></i></a>
+    <article class="game-card" data-type="speed">
+      <div class="game-art art5">
+        <span class="game-label">REACTION</span>
+        <i class="fa-solid fa-bolt"></i>
+      </div>
+      <div class="game-info">
+        <h3>Reaction Test</h3>
+        <p>Test how quickly you respond to a visual signal.</p>
+        <div class="game-meta">
+          <span><i class="fa-solid fa-stopwatch"></i> SPEED</span>
+          <button class="play-btn" onclick="startGame('reaction')">PLAY NOW →</button>
         </div>
       </div>
-    </div>
+    </article>
 
-    <div class="course">
-      <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600" alt="Postgraduate">
-      <div class="course-info">
-        <small>POSTGRADUATE</small>
-        <h3>MCA</h3>
-        <p>Advance your expertise in software engineering, data science and computer applications.</p>
-        <div class="course-bottom">
-          <span><i class="fa-regular fa-clock"></i> 2 Years*</span>
-          <a href="#contact">ENQUIRE <i class="fa-solid fa-arrow-right"></i></a>
+    <article class="game-card" data-type="arcade">
+      <div class="game-art art6">
+        <span class="game-label">ARCADE</span>
+        <i class="fa-solid fa-worm"></i>
+      </div>
+      <div class="game-info">
+        <h3>Snake Game</h3>
+        <p>Collect food and grow your snake without hitting walls.</p>
+        <div class="game-meta">
+          <span><i class="fa-solid fa-gamepad"></i> CLASSIC</span>
+          <button class="play-btn" onclick="startGame('snake')">PLAY NOW →</button>
         </div>
       </div>
-    </div>
+    </article>
 
   </div>
 </section>
 
-<!-- WHY CHOOSE US -->
-<section class="content why">
-  <div class="heading">
-    <span>WHY CHOOSE US</span>
-    <h2>Experience Learning Beyond Classrooms</h2>
-    <p>We create opportunities for academic excellence and personal development.</p>
+<section class="game-area" id="gameArea">
+  <div class="game-top">
+    <h2 id="gameTitle">GAME CENTER</h2>
+    <button class="close" onclick="closeGame()">✕ EXIT GAME</button>
   </div>
-
-  <div class="features">
-    <div class="feature">
-      <i class="fa-solid fa-book-open"></i>
-      <h3>Quality Education</h3>
-      <p>Well-structured academic programmes with practical learning experiences.</p>
-    </div>
-    <div class="feature">
-      <i class="fa-solid fa-laptop-code"></i>
-      <h3>Modern Laboratories</h3>
-      <p>Technology-enabled laboratories that encourage innovation and experimentation.</p>
-    </div>
-    <div class="feature">
-      <i class="fa-solid fa-briefcase"></i>
-      <h3>Career Development</h3>
-      <p>Placement guidance, internships, workshops and industry interaction.</p>
-    </div>
-  </div>
+  <div class="game-content" id="gameContent"></div>
 </section>
 
-<!-- FACILITIES -->
-<section class="content" id="facilities">
-  <div class="heading">
-    <span>CAMPUS LIFE</span>
-    <h2>Our Campus Facilities</h2>
-    <p>A welcoming campus with resources to support every student's journey.</p>
+<section class="leaderboard" id="leaderboard">
+  <div class="section-head">
+    <div>
+      <h2><span>//</span> PLAYER SCOREBOARD</h2>
+      <p>Your local gaming statistics.</p>
+    </div>
+    <i class="fa-solid fa-trophy" style="color:var(--gold);font-size:25px"></i>
   </div>
-
-  <div class="facilities">
-    <div class="facility">
-      <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700" alt="Library">
-      <h3>Central Library</h3>
-    </div>
-    <div class="facility">
-      <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=700" alt="Laboratory">
-      <h3>Advanced Laboratories</h3>
-    </div>
-    <div class="facility">
-      <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=700" alt="Campus">
-      <h3>Student Activities</h3>
-    </div>
+  <div class="leader-row">
+    <strong>01</strong><strong>PLAYER ONE</strong><strong id="boardScore">0 XP</strong>
   </div>
+  <div class="leader-row">
+    <strong>02</strong><span>Games Played</span><strong id="boardGames">0</strong>
+  </div>
+  <div class="leader-row">
+    <strong>03</strong><span>Best Score</span><strong id="boardBest">0 XP</strong>
+  </div>
+  <button class="outline" onclick="resetStats()">RESET MY STATS</button>
 </section>
 
-<!-- ADMISSION -->
-<div class="admission">
-  <div>
-    <span style="color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold">ADMISSIONS OPEN</span>
-    <h2>Start Your Journey With Us!</h2>
-    <p>Take the first step towards a brighter future.</p>
-  </div>
-  <a href="#contact" class="btn-gold">APPLY NOW <i class="fa-solid fa-arrow-right"></i></a>
-</div>
+</main>
 
-<!-- CONTACT -->
-<section class="content" id="contact">
-  <div class="heading">
-    <span>GET IN TOUCH</span>
-    <h2>Contact Our College</h2>
-    <p>Have questions about admissions or courses? Send us an enquiry.</p>
-  </div>
-
-  <div class="contact-grid">
-    <div class="contact-info">
-      <h3>We'd Love to Hear From You</h3>
-
-      <div class="contact-item">
-        <i class="fa-solid fa-location-dot"></i>
-        <div><strong>College Address</strong><p>Your College Address, City, Tamil Nadu, India</p></div>
-      </div>
-
-      <div class="contact-item">
-        <i class="fa-solid fa-phone"></i>
-        <div><strong>Phone Number</strong><p>+91 98765 43210</p></div>
-      </div>
-
-      <div class="contact-item">
-        <i class="fa-solid fa-envelope"></i>
-        <div><strong>Email Address</strong><p>info@eduvista.edu</p></div>
-      </div>
-
-      <div class="contact-item">
-        <i class="fa-solid fa-clock"></i>
-        <div><strong>Office Hours</strong><p>Monday - Saturday<br>9:00 AM - 5:00 PM</p></div>
-      </div>
-    </div>
-
-    <form class="contact-form" onsubmit="sendEnquiry(event)">
-      <h3>Admission Enquiry</h3>
-      <input type="text" id="name" placeholder="Your Full Name" required>
-      <input type="email" id="email" placeholder="Email Address" required>
-      <input type="tel" id="phone" placeholder="Phone Number" required>
-
-      <select id="course" required>
-        <option value="">Select Your Course</option>
-        <option>B.Sc Computer Science</option>
-        <option>BBA</option>
-        <option>B.Com</option>
-        <option>B.Tech Information Technology</option>
-        <option>BCA</option>
-        <option>MCA</option>
-      </select>
-
-      <textarea id="message" placeholder="Your Message"></textarea>
-
-      <button type="submit" class="btn-gold">SUBMIT ENQUIRY <i class="fa-solid fa-paper-plane"></i></button>
-    </form>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
-  <div class="footer-grid">
-    <div>
-      <h3><i class="fa-solid fa-graduation-cap"></i> EDUVISTA</h3>
-      <p>Committed to excellence in education, innovation and student success. Building tomorrow's leaders through knowledge and opportunity.</p>
-    </div>
-
-    <div>
-      <h3>Quick Links</h3>
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#courses">Courses</a>
-      <a href="#facilities">Facilities</a>
-    </div>
-
-    <div>
-      <h3>Academics</h3>
-      <a href="#courses">Undergraduate</a>
-      <a href="#courses">Postgraduate</a>
-      <a href="#contact">Admissions</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-
-  <div class="copyright">
-    © 2026 EDUVISTA College. All Rights Reserved.
-  </div>
+  <h2>NEXUS<span> ARCADE</span></h2>
+  <p>PLAY SMART. PLAY BOLD. PLAY NEXUS.</p>
+  <p>© 2026 NEXUS ARCADE | ALL RIGHTS RESERVED</p>
 </footer>
 
 <script>
-function toggleMenu() {
-  document.getElementById("navigation").classList.toggle("open");
+let stats = JSON.parse(localStorage.getItem("nexusStats") || '{"score":0,"played":0,"best":0}');
+let activeGame = "";
+let timer = null;
+
+function saveStats(points=0) {
+  stats.played++;
+  stats.score += points;
+  stats.best = Math.max(stats.best,points);
+  localStorage.setItem("nexusStats",JSON.stringify(stats));
+  updateStats();
 }
 
-document.querySelectorAll("#navigation a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.getElementById("navigation").classList.remove("open");
+function updateStats() {
+  document.getElementById("totalScore").textContent=stats.score;
+  document.getElementById("gamesPlayed").textContent=stats.played;
+  document.getElementById("bestScore").textContent=stats.best;
+  document.getElementById("boardScore").textContent=stats.score+" XP";
+  document.getElementById("boardGames").textContent=stats.played;
+  document.getElementById("boardBest").textContent=stats.best+" XP";
+}
+
+function showLeaderboard() {
+  document.getElementById("leaderboard").scrollIntoView({behavior:"smooth"});
+}
+
+function filterGames(type,button) {
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  document.querySelectorAll(".game-card").forEach(card=>{
+    card.style.display=type==="all" || card.dataset.type===type ? "" : "none";
   });
-});
-
-function sendEnquiry(event) {
-  event.preventDefault();
-
-  const name = document.getElementById("name").value;
-  const course = document.getElementById("course").value;
-
-  alert("Thank you, " + name +
-        "! Your enquiry for " + course +
-        " has been recorded in this demo.");
-
-  event.target.reset();
 }
+
+function startGame(game) {
+  clearTimeout(timer);
+  activeGame=game;
+  const area=document.getElementById("gameArea");
+  const content=document.getElementById("gameContent");
+  area.classList.add("show");
+  area.scrollIntoView({behavior:"smooth",block:"start"});
+
+  const titles={
+    ttt:"TIC TAC TOE",
+    rps:"ROCK PAPER SCISSORS",
+    number:"NUMBER MASTER",
+    memory:"MEMORY MATCH",
+    reaction:"REACTION TEST",
+    snake:"SNAKE GAME"
+  };
+
+  document.getElementById("gameTitle").textContent=titles[game];
+
+  if(game==="ttt") renderTTT();
+  if(game==="rps") renderRPS();
+  if(game==="number") renderNumber();
+  if(game==="memory") renderMemory();
+  if(game==="reaction") renderReaction();
+  if(game==="snake") renderSnake();
+}
+
+function closeGame() {
+  clearTimeout(timer);
+  activeGame="";
+  document.getElementById("gameArea").classList.remove("show");
+  document.getElementById("gameContent").innerHTML="";
+}
+
+/* TIC TAC TOE */
+
+let board=[],tttOver=false;
+
+function renderTTT() {
+  board=Array(9).fill("");
+  tttOver=false;
+  drawTTT();
+}
+
+function drawTTT() {
+  document.getElementById("gameContent").innerHTML=`
+    <h3>YOU ARE X</h3>
+    <p>Get three in a row to win!</p>
+    <div class="ttt">
+      ${board.map((v,i)=>`<button class="cell" onclick="moveTTT(${i})">${v}</button>`).join("")}
+    </div>
+    <div class="game-result" id="result"></div>
+    <button class="game-btn" onclick="renderTTT()">RESTART</button>
+  `;
+}
+
+function moveTTT(i) {
+  if(board[i] || tttOver || activeGame!=="ttt")return;
+  board[i]="X";
+
+  if(checkWin("X")) return finishTTT("You win! +100 XP",100);
+  if(board.every(Boolean)) return finishTTT("Draw! +20 XP",20);
+
+  let empty=board.map((v,j)=>v?null:j).filter(v=>v!==null);
+  let bestMove=empty.find(j=>wouldWin(j,"O")) ??
+    empty.find(j=>wouldWin(j,"X")) ??
+    empty[Math.floor(Math.random()*empty.length)];
+
+  board[bestMove]="O";
+
+  if(checkWin("O")) return finishTTT("Computer wins! Try again.",0);
+  if(board.every(Boolean)) return finishTTT("Draw! +20 XP",20);
+  drawTTT();
+}
+
+function wouldWin(i,player) {
+  board[i]=player;
+  let win=checkWin(player);
+  board[i]="";
+  return win;
+}
+
+function checkWin(player) {
+  return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],
+  [1,4,7],[2,5,8],[0,4,8],[2,4,6]]
+  .some(line=>line.every(i=>board[i]===player));
+}
+
+function finishTTT(message,points) {
+  tttOver=true;
+  saveStats(points);
+  drawTTT();
+  document.getElementById("result").textContent=message;
+}
+
+/* ROCK PAPER SCISSORS */
+
+function renderRPS() {
+  document.getElementById("gameContent").innerHTML=`
+    <h3>MAKE YOUR MOVE</h3>
+    <p>First to 3 points wins!</p>
+    <div class="choices">
+      <button class="choice" onclick="playRPS('rock')">✊</button>
+      <button class="choice" onclick="playRPS('paper')">✋</button>
+      <button class="choice" onclick="playRPS('scissors')">✌️</button>
+    </div>
+    <div id="rpsResult" class="game-result">You 0 - 0 Computer</div>
+    <button class="game-btn" onclick="startGame('rps')">RESTART</button>
+  `;
+  window.rpsPlayer=0;
+  window.rpsComputer=0;
+  window.rpsDone=false;
+}
+
+function playRPS(move) {
+  if(window.rpsDone || activeGame!=="rps")return;
+
+  const choices=["rock","paper","scissors"];
+  const cpu=choices[Math.floor(Math.random()*3)];
+
+  let result=move===cpu?"DRAW":
+    (move==="rock"&&cpu==="scissors" ||
+     move==="paper"&&cpu==="rock" ||
+     move==="scissors"&&cpu==="paper")?"WIN":"LOSE";
+
+  if(result==="WIN")window.rpsPlayer++;
+  if(result==="LOSE")window.rpsComputer++;
+
+  const el=document.getElementById("rpsResult");
+  el.textContent=`You: ${window.rpsPlayer} | Computer: ${window.rpsComputer} — ${result}`;
+
+  if(window.rpsPlayer===3 || window.rpsComputer===3) {
+    window.rpsDone=true;
+    if(window.rpsPlayer===3)saveStats(80);
+    else saveStats(0);
+    el.textContent+=window.rpsPlayer===3?" | YOU WIN +80 XP":" | COMPUTER WINS";
+  }
+}
+
+/* NUMBER GUESS */
+
+let secret=0,attempts=0;
+
+function renderNumber() {
+  secret=Math.floor(Math.random()*100)+1;
+  attempts=0;
+
+  document.getElementById("gameContent").innerHTML=`
+    <h3>GUESS THE SECRET NUMBER</h3>
+    <p>Find a number between 1 and 100. You have 7 attempts.</p>
+    <input class="game-input" type="number" id="guess" min="1" max="100" placeholder="Enter number">
+    <button class="game-btn" onclick="checkGuess()">SUBMIT GUESS</button>
+    <div class="game-result" id="guessResult"></div>
+    <button class="outline" onclick="startGame('number')">NEW GAME</button>
+  `;
+}
+
+function checkGuess() {
+  if(activeGame!=="number")return;
+  const val=Number(document.getElementById("guess").value);
+  const result=document.getElementById("guessResult");
+
+  if(!Number.isInteger(val)||val<1||val>100) {
+    result.textContent="Enter a number from 1 to 100.";
+    return;
+  }
+
+  attempts++;
+
+  if(val===secret) {
+    result.textContent=`Correct! You earned ${Math.max(20,100-(attempts-1)*10)} XP!`;
+    saveStats(Math.max(20,100-(attempts-1)*10));
+  } else if(attempts>=7) {
+    result.textContent=`Game over! The number was ${secret}.`;
+    saveStats(0);
+  } else {
+    result.textContent=val<secret?"Too low! Try higher.":"Too high! Try lower.";
+    result.textContent+=` (${7-attempts} attempts left)`;
+  }
+
+  document.getElementById("guess").value="";
+}
+
+/* MEMORY MATCH */
+
+let memoryValues=[],memoryOpen=[],memoryMatches=0,memoryBusy=false;
+
+function renderMemory() {
+  memoryValues=["🎮","🚀","👾","🎯","🎮","🚀","👾","🎯"]
+    .sort(()=>Math.random()-.5);
+  memoryOpen=[];
+  memoryMatches=0;
+  memoryBusy=false;
+
+  drawMemory();
+}
+
+function drawMemory() {
+  document.getElementById("gameContent").innerHTML=`
+    <h3>MEMORY MATCH</h3>
+    <p>Find all four matching pairs.</p>
+    <div class="memory-grid">
+      ${memoryValues.map((v,i)=>`
+        <button class="memory-card" onclick="flipMemory(${i})">
+          ${memoryOpen.includes(i)?v:"?"}
+        </button>
+      `).join("")}
+    </div>
+    <div class="game-result" id="memoryResult">Pairs: ${memoryMatches}/4</div>
+    <button class="game-btn" onclick="startGame('memory')">RESTART</button>
+  `;
+}
+
+function flipMemory(i) {
+  if(activeGame!=="memory" || memoryBusy ||
+     memoryOpen.includes(i) || memoryOpen.length===2)return;
+
+  memoryOpen.push(i);
+  drawMemory();
+
+  if(memoryOpen.length===2) {
+    const [a,b]=memoryOpen;
+    if(memoryValues[a]===memoryValues[b]) {
+      memoryMatches++;
+      memoryOpen=[];
+      drawMemory();
+      if(memoryMatches===4) {
+        saveStats(100);
+        document.getElementById("memoryResult").textContent="ALL PAIRS MATCHED! +100 XP";
+      }
+    } else {
+      memoryBusy=true;
+      timer=setTimeout(()=>{
+        if(activeGame!=="memory")return;
+        memoryOpen=[];
+        memoryBusy=false;
+        drawMemory();
+      },850);
+    }
+  }
+}
+
+/* REACTION TEST */
+
+let reactionReady=false,reactionStart=0,reactionPoints=0;
+
+function renderReaction() {
+  reactionReady=false;
+  reactionPoints=0;
+
+  document.getElementById("gameContent").innerHTML=`
+    <h3>REFLEX CHALLENGE</h3>
+    <p>Wait until the box turns green, then click it!</p>
+    <button id="reactionBox" style="
+      width:min(280px,100%);height:130px;background:#b45309;
+      color:white;border:0;border-radius:10px;font-size:17px;font-weight:800">
+      CLICK TO START
+    </button>
+    <div class="game-result" id="reactionResult"></div>
+  `;
+
+  document.getElementById("reactionBox").onclick=reactionClick;
+}
+
+function reactionClick() {
+  if(activeGame!=="reaction")return;
+  const box=document.getElementById("reactionBox");
+  const result=document.getElementById("reactionResult");
+
+  if(!reactionReady) {
+    if(box.dataset.waiting==="yes") {
+      clearTimeout(timer);
+      box.dataset.waiting="no";
+      box.style.background="#b91c1c";
+      box.textContent="TOO EARLY! TRY AGAIN";
+      result.textContent="Wait for green before clicking.";
+      return;
+    }
+
+    box.dataset.waiting="yes";
+    box.textContent="WAIT FOR GREEN...";
+    box.style.background="#b45309";
+
+    timer=setTimeout(()=>{
+      if(activeGame!=="reaction")return;
+      reactionReady=true;
+      reactionStart=performance.now();
+      box.style.background="#15803d";
+      box.textContent="CLICK NOW!";
+    },1000+Math.random()*3000);
+    return;
+  }
+
+  const ms=Math.round(performance.now()-reactionStart);
+  reactionReady=false;
+  box.dataset.waiting="no";
+  const points=Math.max(10,150-Math.floor(ms/3));
+  reactionPoints=points;
+  saveStats(points);
+  result.textContent=`${ms} ms reaction time! +${points} XP`;
+  box.style.background="#17324b";
+  box.textContent="PLAY AGAIN";
+}
+
+/* SNAKE GAME */
+
+let snakeInterval=null;
+
+function renderSnake() {
+  document.getElementById("gameContent").innerHTML=`
+    <h3>SNAKE ARCADE</h3>
+    <p>Use arrow keys or WASD. Collect food and avoid collisions.</p>
+    <canvas id="snakeCanvas" width="320" height="320"></canvas>
+    <div class="game-result" id="snakeScore">Score: 0</div>
+    <button class="game-btn" onclick="renderSnake()">RESTART</button>
+    <p>Mobile: use the buttons below.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,45px);gap:5px">
+      <span></span><button class="choice" onclick="setSnakeDir(0,-1)">↑</button><span></span>
+      <button class="choice" onclick="setSnakeDir(-1,0)">←</button>
+      <button class="choice" onclick="setSnakeDir(0,1)">↓</button>
+      <button class="choice" onclick="setSnakeDir(1,0)">→</button>
+    </div>
+  `;
+
+  const canvas=document.getElementById("snakeCanvas");
+  const ctx=canvas.getContext("2d");
+  let s=[{x:8,y:8}],dir={x:1,y:0};
+  let food={x:13,y:8},score=0,dead=false;
+
+  window.setSnakeDir=(x,y)=>{
+    if(x===-dir.x && y===-dir.y)return;
+    dir={x,y};
+  };
+
+  function draw() {
+    if(dead)return;
+
+    let head={x:s[0].x+dir.x,y:s[0].y+dir.y};
+
+    if(head.x<0||head.y<0||head.x>=16||head.y>=16||
+       s.some(p=>p.x===head.x&&p.y===head.y)) {
+      dead=true;
+      clearInterval(snakeInterval);
+      document.getElementById("snakeScore").textContent=
+        `GAME OVER! Final score: ${score}`;
+      saveStats(score*5);
+      return;
+    }
+
+    s.unshift(head);
+
+    if(head.x===food.x&&head.y===food.y) {
+      score++;
+      food={x:Math.floor(Math.random()*16),y:Math.floor(Math.random()*16)};
+      document.getElementById("snakeScore").textContent="Score: "+score;
+    } else s.pop();
+
+    ctx.fillStyle="#050a12";
+    ctx.fillRect(0,0,320,320);
+
+    ctx.fillStyle="#00f5ff";
+    s.forEach(p=>ctx.fillRect(p.x*20+2,p.y*20+2,16,16));
+
+    ctx.fillStyle="#ff3cac";
+    ctx.fillRect(food.x*20+3,food.y*20+3,14,14);
+  }
+
+  function key(e) {
+    if(activeGame!=="snake")return;
+    const keys={
+      ArrowUp:[0,-1],w:[0,-1],
+      ArrowDown:[0,1],s:[0,1],
+      ArrowLeft:[-1,0],a:[-1,0],
+      ArrowRight:[1,0],d:[1,0]
+    };
+    if(keys[e.key]) {
+      e.preventDefault();
+      setSnakeDir(...keys[e.key]);
+    }
+  }
+
+  window.addEventListener("keydown",key);
+  snakeInterval=setInterval(draw,140);
+  draw();
+}
+
+/* RESET */
+
+function resetStats() {
+  if(!confirm("Reset all your gaming statistics?"))return;
+  stats={score:0,played:0,best:0};
+  localStorage.setItem("nexusStats",JSON.stringify(stats));
+  updateStats();
+}
+
+updateStats();
 </script>
 
 </body>
